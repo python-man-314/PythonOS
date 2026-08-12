@@ -93,7 +93,7 @@ def operating_system():
     username1 = "system-SYSTEM"
     password1 = None
     print(f"Welcome, {username1}!")
-    help_prompt = "Commands: newtab, calc, time, exit, help, help-advanced\n"
+    help_prompt = "Commands: newtab, calc, time, exit, help, help-advanced. \nType help-advanced for more info."
     print(help_prompt)
     while True:
         main = input("[Integrated]> $ ")
