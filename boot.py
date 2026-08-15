@@ -24,9 +24,6 @@ if verbose == "v" or verbose == "V":
     time.sleep(0.2)
     from datetime import datetime
     print(f"{str_time_booter} Imported module DATETIME at /usr/bin/python3.14/ and Imported subModule DATETIME at /usr/bin/python3.14/datetime.py")
-    time.sleep(0.6)
-    import numpy as np
-    print(f"{str_time_booter} Imported module NUMPY at /usr/bin/python3.14/, using alias np")
     time.sleep(0.2)
     from assets import py_operating_system
     print(f"{str_time_booter} Imported package PyOS at ~/Desktop/PythonOS/assets/")
@@ -38,7 +35,6 @@ if verbose == "v" or verbose == "V":
     print("[OK] Started venv.python.webbrowser - Python Browser and Tabs Manager Library.")
     time.sleep(0.1)
     print("[OK] Started venv.python.datetime.datetime - Python Time Manager Library.")
-    print("[OK] Started venv.pip.libraries.python.numpy - NUMPY Library.")
     time.sleep(0.3)
     print("[NAT] Link up, connected to DHCP 192.168.1.1 wlo0")
     time.sleep(0.2)
@@ -52,7 +48,7 @@ else:
     from assets import py_operating_system
     time.sleep(0.8)
 print("\n")
-version = "1.11"
+version = "1.11.1"
 print(f"PyBoot: version {version}")
 print("[1]-Boot into live session [0]-Shut down")
 print("Coming soon: Boot from hard disk")

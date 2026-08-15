@@ -1,8 +1,6 @@
 def calc():
     print("Calculator")
     import math
-    import numpy as np
-    integerlimit = np.int32(2147483647)
     digit_userinput_1 = input("Type a number... ")
     digit_userinput_2 = input("Type another number... ")
     try:
