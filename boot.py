@@ -48,7 +48,7 @@ else:
     from assets import py_operating_system
     time.sleep(0.8)
 print("\n")
-version = "1.11.1"
+version = "1.11.2"
 print(f"PyBoot: version {version}")
 print("[1]-Boot into live session [0]-Shut down")
 print("Coming soon: Boot from hard disk")
