@@ -11,7 +11,7 @@ def calc():
         print("ERROR: invalid character(s) in input")
         return
 
-    ops = ["+", "-", "*", "/", "^", "square-root"]
+    ops = ["+", "-", "*", "/", "^", "sqrt"]
     print(f"You may use any of these operations: {ops}")
     ops_choice = input("Type a symbol or keyword... ")
     
@@ -57,7 +57,7 @@ def calc():
             print("ERROR: Result too large")
             return
         print(result)
-    elif ops_choice == "square-root":
+    elif ops_choice == "sqrt":
         try:
             result = math.sqrt(digit1)
         except OverflowError:
