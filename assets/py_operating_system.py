@@ -1,3 +1,6 @@
+import webbrowser
+
+
 def calc():
     print("Calculator")
     import math
@@ -96,7 +99,7 @@ def operating_system():
     while True:
         main = input("[Integrated]> $ ")
         if main == "newtab":
-            newtab()
+            webbrowser.open_new_tab(url="http://google.com")
         elif main == "calc":
             calc()
         elif main == "time":
