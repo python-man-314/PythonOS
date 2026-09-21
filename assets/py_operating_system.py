@@ -17,15 +17,15 @@ def operating_system():
     while True:
         main = input("[Integrated]> $ ")
         if main == "newtab":
-            from appications import newtab
+            from applications import newtab
             newtab.newtab()
         elif main == "username":
             print(username1)
         elif main == "calc":
-            from appications import calc
+            from applications import calc
             calc.calc()
         elif main == "time":
-            from appications import time
+            from applications import time
             time.time()
         elif main == "help":
             print(help_prompt)

@@ -1,4 +1,6 @@
-Version: 2.0
+Version: 2.1
+## Release Notes ##
+Fixed a critical bug where command do not run due to an import mismatch.
 ## Release Notes ##
 - The "modules" folder has been turned to "applications"!
   Each command now has its own file.
