@@ -1,6 +1,10 @@
+Version: 3.0.0
+## Release Notes ##
+- Added virtual disk support, using JSON files! (Please don't modify them.)
+- A new settings app is in the making, along with new features!
 Version: 2.1
 ## Release Notes ##
-Fixed a critical bug where command do not run due to an import mismatch.
+Fixed a critical bug where commands do not run due to an import mismatch.
 ## Release Notes ##
 - The "modules" folder has been turned to "applications"!
   Each command now has its own file.

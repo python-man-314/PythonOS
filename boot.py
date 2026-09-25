@@ -1,18 +1,15 @@
 import time
 from datetime import datetime
 verbose_yes = False
-print("NOTE: This project is under development, expect lots of bugs.")
-print("WARNING: This is a live session, data will not be saved. Only minor data will "
-"be saved until next boot, such as repeated " 
-"settings. We're trying to work on the feature.")
 verbose = input("Press v then enter for verbose mode, press any other key then enter to boot normally. Verbose data will be saved... ")
 if verbose == "v" or verbose == "V":
     now = datetime.now()
     verbose_yes = True
     str_time_booter = now.strftime("[%Y-%m-%D %H:%M:%S]")
-    username1 = "system-SYSTEM"
-    password1 = None
-    print(f"Last login: {str_time_booter} at \"~/Desktop/PythonOS/exec.sh\", logged in as {username1}")
+    import json
+    print("Preparing files and settings.")
+    with open("assets/systemparams.json", "r") as file:
+        bootparams = json.load(file)
     print(f"{str_time_booter} begin IMPORT")
     import math
     print(f"{str_time_booter} Imported module MATH at /usr/bin/python3.14")
@@ -42,21 +39,30 @@ if verbose == "v" or verbose == "V":
     time.sleep(0.5)
 else:
     import time
+    import json
+    with open("assets/systemparams.json", "r") as file:
+        bootparams = json.load(file)
     import webbrowser
     from datetime import datetime
     import numpy as np
     from assets import py_operating_system
     time.sleep(0.8)
 print("\n")
-version = "1.11.2"
+version = bootparams["systemversion"]
 print(f"PyBoot: version {version}")
-print("[1]-Boot into live session [0]-Shut down")
-print("Coming soon: Boot from hard disk")
+print("[1]-Boot [0]-Shut down")
 boot = input("Press a number then enter to boot from selected option: ")
 if boot == "1":
     from assets.py_operating_system import operating_system
-    operating_system() 
+    from assets.systemsetup import outofboxsetup
+    outofboxsetup()
+    operating_system()
+    with open("assets/systemparams.json", "r") as file:
+        bootparams = json.load(file)
     if verbose_yes == True:
+        print("Saving files and settings")
+        with open("assets/systemparams.json", "w") as file:
+            json.dump(bootparams, file, indent=2)
         print("Shutting down..")
         now = datetime.now()
         str_time_booter = now.strftime("[%Y-%m-%D %H:%M:%S]")
@@ -73,6 +79,8 @@ if boot == "1":
         print("[Unable to fetch time] Terminated running process com.pyos.pyos with Process ID 1")
         time.sleep(0.3)
     elif verbose_yes == False:
+        with open("assets/systemparams.json", "w") as file:
+            json.dump(bootparams, file, indent=2)
         print("Shutting down..")
         time.sleep(0.8)
 
@@ -91,11 +99,17 @@ elif boot == "0":
         print("[Unable to fetch time] Terminated running process TIME with Process ID 11")
         print("[Unable to fetch time] Terminated running process com.pyos.boot.recovery with Process ID 9")
         print("[Unable to fetch time] Terminated running process com.pyos.boot.pyboot with Process ID 2")
-        print("[Unable to ftime to add etch time] Terminated running process com.pyos.pyos with Process ID 1")
+        print("[Unable to fetch time] Terminated running process com.pyos.pyos with Process ID 1")
         time.sleep(0.3)
+        with open("assets/systemparams.json", "w") as file:
+            json.dump(bootparams, file, indent=2)
     elif verbose_yes == False:
+        with open("assets/systemparams.json", "w") as file:
+            json.dump(bootparams, file, indent=2)
         print("Shutting down..")
         time.sleep(0.8)
 else:
     print("Invalid option, rerun to try again.")
+    with open("assets/systemparams.json", "w") as file:
+        json.dump(bootparams, file, indent=2)
     time.sleep(1.5)

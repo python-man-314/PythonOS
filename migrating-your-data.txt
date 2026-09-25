@@ -1,0 +1,10 @@
+## Migrating your data or updating your system ##
+When updating your PyOS system, you may need to migrate your system JSON
+files to keep saved data and parameters.
+1. Run "update" on the old system, and type y. A GitHub repo page will open.
+2. Download the latest version of PyOS as a zip file (Code > Download as ZIP),
+and extract it.
+3. Move the old JSON files from your older system to replace the default values (if
+prompted, select Replace).
+4. Delete the old system.
+You are ready to use your system!
