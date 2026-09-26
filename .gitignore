@@ -2,3 +2,5 @@
 .vscode/
 .vscode-properties/
 **/__pycache__/
+/.venv/
+*.spec
