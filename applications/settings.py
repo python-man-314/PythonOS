@@ -1,0 +1,52 @@
+import json
+def settings_app():
+    with open("assets/systemparams.json", "r") as file:
+        settings = json.load(file)
+    setting_help_prompt = """
+     exit: Exit the application.
+     username: Change username.
+     password: Change password.
+     factoryreset: Resets this device.
+     searchengine: Change search engine for your browser. Default is Google."""
+    print("Type 'help' for more information.")
+    while True:
+        setting_input = input("[integrated-settings]> $ ")
+        if setting_input == "exit":
+            with open("assets/systemparams.json", "w") as file:
+                json.dump(settings, file, indent=2)
+            break
+        elif setting_input == "help":
+            print(setting_help_prompt)
+        elif setting_input == "username":
+            settings["username"] = input("Enter new username: ")
+        elif setting_input == "password":
+            old_password = input("Enter old password: ")
+            if old_password == settings["password"]:
+                settings["password"] = input("Enter new password: ")
+            else:
+                print("Password does not match.")
+        elif setting_input == "factoryreset":
+            factoryreset = input("You're sure you want to do this, right? Yes or no? ")
+            if factoryreset == "yes" or factoryreset == "Yes" or factoryreset == "y":
+                print("Restart to finish factory reset.")
+                settings["username"] = None
+                settings["password"] = None
+                settings["setup_completed"] = False
+            else:
+                print("Canceled.")
+        elif setting_input == "searchengine":
+            print(""" 
+            [G]: Google
+            [Y]: Yahoo
+            [B]: Bing
+            """)
+            search_engine_selection = input("Please select a search engine by typing its"
+            "corresponding letter. ")
+            if search_engine_selection == "G" or search_engine_selection == "g":
+                settings["searchengine"] = "https://google.com"
+            elif search_engine_selection == "Y" or search_engine_selection == "y":
+                settings["searchengine"] = "https://yahoo.com"
+            elif search_engine_selection == "B" or search_engine_selection == "b":
+                settings["searchengine"] = "https://bing.com"
+            else:
+                print("Search engine not recognized.")

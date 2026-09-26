@@ -9,18 +9,31 @@ def help_advanced():
           exit-Shuts down the system.
           """)
 def operating_system():
-    username1 = "system-SYSTEM"
-    password1 = None
-    print(f"Welcome, {username1}!")
-    help_prompt = "Commands: username, newtab, calc, time, exit, help, help-advanced. \nType help-advanced for more info."
+    import json
+    with open("assets/systemparams.json", "r") as file:
+        osdata = json.load(file)
+    username = osdata["username"]
+    password = osdata["password"]
+    while True:
+        password_input = input("Enter your password. ")
+        if password == password_input:
+            print("", end="")
+            break
+        else:
+            print("ERROR: invalid password")
+    print(f"Welcome, {username}!")
+    help_prompt = "Commands: username, newtab, calc, time, exit, help, settings, help-advanced. \nType help-advanced for more info."
     print(help_prompt)
     while True:
         main = input("[Integrated]> $ ")
         if main == "newtab":
             from applications import newtab
             newtab.newtab()
+        elif main == "settings":
+            from applications import settings
+            settings.settings_app()
         elif main == "username":
-            print(username1)
+            print(username)
         elif main == "calc":
             from applications import calc
             calc.calc()

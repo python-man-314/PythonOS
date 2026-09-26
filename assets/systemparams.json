@@ -2,5 +2,6 @@
   "setup_completed": false,
   "username": null,
   "password": null,
-  "systemversion": "3.0.0"
+  "searchengine": "https://google.com",
+  "systemversion": "3.1.0"
 }

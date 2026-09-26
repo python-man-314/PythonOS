@@ -1,3 +1,11 @@
+Version: 3.1
+## Release Notes ##
+- Added settings app
+- Added capability to change search engine
+- Added password
+- Added capability to factory reset the device
+- Changed code so username and password would become null after factory reset
+- Added README.md
 Version: 3.0.0
 ## Release Notes ##
 - Added virtual disk support, using JSON files! (Please don't modify them.)
