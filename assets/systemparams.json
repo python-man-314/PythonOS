@@ -1,6 +1,6 @@
 {
-  "setup_completed": true,
-  "username": "tameem",
-  "password": "1234",
+  "setup_completed": false,
+  "username": null,
+  "password": null,
   "systemversion": "3.0.0"
 }
