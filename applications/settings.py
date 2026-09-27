@@ -6,6 +6,7 @@ def settings_app():
      exit: Exit the application.
      username: Change username.
      password: Change password.
+     update: Go to GitHub for update.
      factoryreset: Resets this device.
      searchengine: Change search engine for your browser. Default is Google."""
     print("Type 'help' for more information.")
@@ -15,6 +16,10 @@ def settings_app():
             with open("assets/systemparams.json", "w") as file:
                 json.dump(settings, file, indent=2)
             break
+        elif setting_input == "update":
+            print("Manually update by downloading the new ZIP file. Follow instructions in migrating-your-data.txt for more info.")
+            import webbrowser
+            webbrowser.open_new_tab(url="https://github.com/python-man-314/PythonOS")
         elif setting_input == "help":
             print(setting_help_prompt)
         elif setting_input == "username":
