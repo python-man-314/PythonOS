@@ -1,7 +1,7 @@
 import time
 from datetime import datetime
 verbose_yes = False
-verbose = input("Press v then enter for verbose mode, press any other key then enter to boot normally. Verbose data will be saved... ")
+verbose = input("Press v then enter for verbose mode, press any other key then enter to boot normally. ")
 if verbose == "v" or verbose == "V":
     now = datetime.now()
     verbose_yes = True

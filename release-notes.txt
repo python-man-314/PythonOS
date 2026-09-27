@@ -1,3 +1,6 @@
+Version: 3.1.1
+## Release Notes ##
+- Added updater
 Version: 3.1
 ## Release Notes ##
 - Added settings app
