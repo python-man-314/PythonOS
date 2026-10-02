@@ -7,6 +7,8 @@ if verbose == "v" or verbose == "V":
     verbose_yes = True
     str_time_booter = now.strftime("[%Y-%m-%D %H:%M:%S]")
     import json
+    import colorama
+    colorama.init(autoreset=True)
     print("Preparing files and settings.")
     with open("assets/systemparams.json", "r") as file:
         bootparams = json.load(file)
@@ -35,7 +37,7 @@ if verbose == "v" or verbose == "V":
     time.sleep(0.3)
     print("[NAT] Link up, connected to DHCP 192.168.1.1 wlo0")
     time.sleep(0.2)
-    print("Initializing PyOS")
+    print(colorama.Fore.GREEN + "Initializing PyOS")
     time.sleep(0.5)
 else:
     import time
@@ -44,6 +46,8 @@ else:
         bootparams = json.load(file)
     import webbrowser
     from datetime import datetime
+    import colorama
+    colorama.init(autoreset=True)
     import numpy as np
     from assets import py_operating_system
     time.sleep(0.8)
