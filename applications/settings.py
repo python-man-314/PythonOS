@@ -58,3 +58,7 @@ def settings_app():
                 settings["searchengine"] = "https://bing.com"
             else:
                 print("Search engine not recognized.")
+        elif setting_input == "":
+            print("", end="")
+        else:
+            print(colorama.Fore.RED + "ERROR: invalid command")
