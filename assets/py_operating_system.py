@@ -10,6 +10,7 @@ def help_advanced():
           """)
 def operating_system():
     import json
+    import colorama
     with open("assets/systemparams.json", "r") as file:
         osdata = json.load(file)
     username = osdata["username"]
@@ -20,8 +21,8 @@ def operating_system():
             print("", end="")
             break
         else:
-            print("ERROR: invalid password")
-    print(f"Welcome, {username}!")
+            print(colorama.Fore.RED + "ERROR: invalid password")
+    print(colorama.Fore.GREEN + f"Welcome, {username}!")
     help_prompt = "Commands: username, newtab, calc, time, exit, help, settings, help-advanced. \nType help-advanced for more info."
     print(help_prompt)
     while True:
@@ -49,4 +50,4 @@ def operating_system():
         elif main == "":
             print("", end="")
         else:
-            print("ERROR: invalid command")
+            print(colorama.Fore.RED + "ERROR: invalid command")

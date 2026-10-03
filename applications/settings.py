@@ -1,4 +1,6 @@
 import json
+import colorama
+colorama.init(autoreset=True)
 def settings_app():
     with open("assets/systemparams.json", "r") as file:
         settings = json.load(file)
@@ -27,11 +29,12 @@ def settings_app():
         elif setting_input == "password":
             old_password = input("Enter old password: ")
             if old_password == settings["password"]:
+                print(colorama.Fore.GREEN + "Verified old password.")
                 settings["password"] = input("Enter new password: ")
             else:
-                print("Password does not match.")
+                print(colorama.Fore.RED + "Password does not match.")
         elif setting_input == "factoryreset":
-            factoryreset = input("You're sure you want to do this, right? Yes or no? ")
+            factoryreset = input(colorama.Fore.RED + "You're sure you want to do this, right? Yes or no? ")
             if factoryreset == "yes" or factoryreset == "Yes" or factoryreset == "y":
                 print("Restart to finish factory reset.")
                 settings["username"] = None
@@ -55,3 +58,7 @@ def settings_app():
                 settings["searchengine"] = "https://bing.com"
             else:
                 print("Search engine not recognized.")
+        elif setting_input == "":
+            print("", end="")
+        else:
+            print(colorama.Fore.RED + "ERROR: invalid command")
