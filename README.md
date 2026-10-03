@@ -2,7 +2,6 @@
 
 There are two branches: Dev (early access updates) and main (regular).
 
-You may also use `git clone https://github.com/python-man-314/PythonOS.git` in your terminal.
 Or, **scroll down** for instructions right here at GitHub. 
   
 ## Setting up ##
