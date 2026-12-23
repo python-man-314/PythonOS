@@ -1,3 +1,7 @@
+Version: 3.2
+## Release Notes ##
+- Finished the password-hashing feature
+- Minor edits
 Version: 3.1.1
 ## Release Notes ##
 - Added updater
