@@ -6,8 +6,7 @@ You may also use `git clone https://github.com/python-man-314/PythonOS.git` in y
 Or, **scroll down** for instructions right here at GitHub. 
   
 ## Setting up ##
-1. Place the "PythonOS" folder on your Desktop (MAJOR REQUIREMENT FOR macOS OR LINUX USERS):
-   `exec (Linux).sh` and `exec (macOS).command` will not open the program if you place the folder anywhere else. (we are working on that fix, we are sorry about that)
+1. Download as zip and extract, or clone. (yes, for macOS and Linux users, we have **finally enabled users to put the folder anywhere they want after extraction**!)
 2. Run the following commands (Linux/macOS ONLY for first-time setup):
    - `cd ~/Desktop/PythonOS` 
    - Linux users: `chmod +x "exec (Linux).sh"`
