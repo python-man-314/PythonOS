@@ -1,4 +1,5 @@
 import json
+import hashlib
 import colorama
 colorama.init(autoreset=True)
 def settings_app():
@@ -26,11 +27,15 @@ def settings_app():
             print(setting_help_prompt)
         elif setting_input == "username":
             settings["username"] = input("Enter new username: ")
+            with open("assets/systemparams.json", "w") as file:
+                json.dump(settings, file, indent=2)
         elif setting_input == "password":
             old_password = input("Enter old password: ")
-            if old_password == settings["password"]:
+            if hashlib.sha256(old_password.encode('utf-8')).hexdigest() == settings["password"]:
                 print(colorama.Fore.GREEN + "Verified old password.")
-                settings["password"] = input("Enter new password: ")
+                settings["password"] = hashlib.sha256(
+                    input("Enter new password: ").encode('utf-8')
+                ).hexdigest()
             else:
                 print(colorama.Fore.RED + "Password does not match.")
         elif setting_input == "factoryreset":
@@ -48,7 +53,7 @@ def settings_app():
             [Y]: Yahoo
             [B]: Bing
             """)
-            search_engine_selection = input("Please select a search engine by typing its"
+            search_engine_selection = input("Please select a search engine by typing its "
             "corresponding letter. ")
             if search_engine_selection == "G" or search_engine_selection == "g":
                 settings["searchengine"] = "https://google.com"

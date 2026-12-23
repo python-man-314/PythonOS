@@ -5,7 +5,8 @@ verbose = input("Press v then enter for verbose mode, press any other key then e
 if verbose == "v" or verbose == "V":
     now = datetime.now()
     verbose_yes = True
-    str_time_booter = now.strftime("[%Y-%m-%D %H:%M:%S]")
+    str_time_booter = now.strftime("[%Y-%m-%d %H:%M:%S]")
+    print("Initializing core services")
     import json
     import colorama
     colorama.init(autoreset=True)
@@ -69,7 +70,7 @@ if boot == "1":
             json.dump(bootparams, file, indent=2)
         print("Shutting down..")
         now = datetime.now()
-        str_time_booter = now.strftime("[%Y-%m-%D %H:%M:%S]")
+        str_time_booter = now.strftime("[%Y-%m-%d %H:%M:%S]")
         print("[NAT] Link down")
         print("Stopping 5 services")
         time.sleep(3)
@@ -92,7 +93,7 @@ elif boot == "0":
     if verbose_yes == True:
         print("Shutting down..")
         now = datetime.now()
-        str_time_booter = now.strftime("[%Y-%m-%D %H:%M:%S]")
+        str_time_booter = now.strftime("[%Y-%m-%d %H:%M:%S]")
         print("[NAT] Link down")
         print("Stopping 5 services")
         time.sleep(3)

@@ -21,6 +21,9 @@ def calc():
         except OverflowError:
             print("ERROR: Result too large")
             return
+        if not math.isfinite(result):
+            print("ERROR: Result too large")
+            return
         print(result)
 
     elif ops_choice == "-":
@@ -29,12 +32,18 @@ def calc():
         except OverflowError:
             print("ERROR: Result too large")
             return
+        if not math.isfinite(result):
+            print("ERROR: Result too large")
+            return
         print(result)
 
     elif ops_choice == "*":
         try:
             result = digit1 * digit2
         except OverflowError:
+            print("ERROR: Result too large")
+            return
+        if not math.isfinite(result):
             print("ERROR: Result too large")
             return
         print(result)
@@ -48,6 +57,9 @@ def calc():
         except OverflowError:
             print("ERROR: Result too large")
             return
+        if not math.isfinite(result):
+            print("ERROR: Result too large")
+            return
         print(result)
 
     elif ops_choice == "^":
@@ -56,12 +68,19 @@ def calc():
         except OverflowError:
             print("ERROR: Result too large")
             return
+        if not isinstance(result, complex) and not math.isfinite(result):
+            print("ERROR: Result too large")
+            return
         print(result)
     elif ops_choice == "sqrt":
         try:
             result = math.sqrt(digit1)
+        except ValueError:
+            print("ERROR: Cannot take the square root of a negative number")
+            return
         except OverflowError:
             print("ERROR: Result too large")
+            return
         print("Two numbers detected, using the first.")
         print(result)
     else:

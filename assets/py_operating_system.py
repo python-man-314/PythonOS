@@ -11,13 +11,14 @@ def help_advanced():
 def operating_system():
     import json
     import colorama
+    import hashlib
     with open("assets/systemparams.json", "r") as file:
         osdata = json.load(file)
     username = osdata["username"]
     password = osdata["password"]
     while True:
         password_input = input("Enter your password. ")
-        if password == password_input:
+        if password == hashlib.sha256(password_input.encode('utf-8')).hexdigest():
             print("", end="")
             break
         else:
@@ -34,7 +35,8 @@ def operating_system():
             from applications import settings
             settings.settings_app()
         elif main == "username":
-            print(username)
+            with open("assets/systemparams.json", "r") as file:
+                print(json.load(file)["username"])
         elif main == "calc":
             from applications import calc
             calc.calc()

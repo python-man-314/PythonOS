@@ -11,3 +11,11 @@
 /._exec (Windows).exe
 /._README.md
 /InstallDependencies/._Install Dependencies (Windows).bat
+/._.DS_Store
+/._boot.py
+/._exec (Linux).sh
+/._exec (Windows).bat
+/._how-to-setup.txt
+/._migrating-your-data.txt
+/._release-notes.txt
+/applications/._calc.py
