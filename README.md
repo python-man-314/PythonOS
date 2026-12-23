@@ -12,8 +12,14 @@ Or, **scroll down** for instructions right here at GitHub.
    - Linux users: `chmod +x "exec (Linux).sh"`
    - macOS users: `chmod +x "exec (macOS).command"`  
 3. Run the application:
-   - Windows: Simply double-click `exec (Windows).exe`.
-   - Linux: Double-click `exec (Linux).sh`, or run `./"exec (Linux).sh"` or `"~/Desktop/PythonOS/exec (Linux).sh"` in your terminal. (Note: If it opens in a text editor, right-click it and select "Run as a program").
+   - Windows: Simply double-click `exec (Windows).bat`.
+   - Linux: Double-click `exec (Linux).sh`,
+   - or run `cd /path/to/your/PythonOS/folder/ && ./"exec (Linux).sh"` in your terminal.
    - macOS: Double-click `exec (macOS).command`.
-4. macOS Users: If Gatekeeper/Quarantine blocks you (Error: "exec (macOS).command is damaged and can't be opened. You should move it to the Trash"), run this command in your Terminal:
-   `xattr -cr "~/Desktop/PythonOS/exec (macOS).command"`.
+  > [!NOTE]
+  > For Linux users: If `exec (Linux).sh` opens in a text editor, right-click it and select "Run as a program".
+
+> [!NOTE]
+> macOS Users: If Gatekeeper/Quarantine blocks you
+> (Error: "exec (macOS).command is damaged and can't be opened. You should move it to the Trash"), run this command in your Terminal:
+> `xattr -cr "~/Desktop/PythonOS/exec (macOS).command"`.
